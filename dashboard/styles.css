@@ -264,3 +264,11 @@ a.queue-btn { display: inline-block; text-decoration: none; }
 .btn-outline, .btn-danger { padding: 10px 16px; border-radius: 5px; font-size: 12px; }
 .btn-outline { border: 1px solid var(--border); background: white; color: #222; }
 .btn-danger { border: none; background: #c53030; color: white; }
+
+/* SV-208: role-based views */
+.avatar-btn { width: auto; min-width: 38px; padding: 0 16px; border-radius: 19px; }
+.menu-label { padding: 8px 10px 6px; border-bottom: 1px solid #eee; margin-bottom: 4px; color: #888; font-size: 11px; }
+body[data-role="editor"] [data-role-only="manager"],
+body[data-role="manager"] [data-role-only="editor"] { display: none !important; }
+.team-panel { margin-top: 12px; }
+.manage-users { margin-top: 12px; }
