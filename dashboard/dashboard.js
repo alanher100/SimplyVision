@@ -6,6 +6,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const UPLOAD_PAGE = "../upload-footage-review/uploadfootage.html";
     const REVIEW_PAGE = "../frontend/editor-review/editor-review.html";
 
+    // SV-208: role-based dashboard view. The role comes from the backend (GET /api/me).
+    // Without the server (double-clicked file) use index.html?role=editor to preview a role.
+    const subtitles = {
+        manager: "Overview of your footage, team, and what needs review.",
+        editor: "Your review queue and recent footage."
+    };
+    function applyRole(role, username) {
+        const label = role.charAt(0).toUpperCase() + role.slice(1);
+        document.body.dataset.role = role;
+        $("profileButton").textContent = label;
+        $("menuUser").textContent = (username ? username + " \u00b7 " : "") + label;
+        const subtitle = document.querySelector(".heading p");
+        if (subtitle && subtitles[role]) subtitle.textContent = subtitles[role];
+    }
+    fetch("/api/me", { credentials: "same-origin" })
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => applyRole(data.user.role, data.user.username))
+        .catch(() => {
+            const preview = new URLSearchParams(window.location.search).get("role");
+            applyRole(preview === "editor" ? "editor" : "manager");
+        });
+
     // Buttons that open other pages
     $("uploadButton").addEventListener("click", () => { window.location.href = UPLOAD_PAGE; });
     document.querySelectorAll(".review-btn").forEach((btn) => {

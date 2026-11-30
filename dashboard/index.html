@@ -44,8 +44,9 @@
             <div class="header-actions">
                 <button class="queue-btn" type="button" id="uploadButton">+ Upload Footage</button>
                 <div class="profile-menu">
-                    <button type="button" id="profileButton" class="avatar-btn" aria-haspopup="true" aria-expanded="false">AP</button>
+                    <button type="button" id="profileButton" class="avatar-btn" aria-haspopup="true" aria-expanded="false">Account</button>
                     <ul id="profileDropdown" class="dropdown" hidden>
+                        <li class="menu-label" id="menuUser">Signed in</li>
                         <li><a href="#">My Profile</a></li>
                         <li><a href="#">Settings</a></li>
                         <li><a href="../frontend/login.html" id="signOutLink" class="danger">Sign Out</a></li>
@@ -66,10 +67,10 @@
                 <div class="panel">
                     <h2>Recent Footage</h2>
                     <div id="footageList">
-                    <div class="row" data-status="processing"><span class="name">Sac High vs. Elk Grove (Varsity)</span><span class="date">Oct 2, 2026</span><span class="badge processing">Processing</span><button type="button" class="delete-btn">Delete</button></div>
-                    <div class="row" data-status="review"><span class="name">Summer League: Hawks vs. Lions</span><span class="date">Sep 28, 2026</span><span class="badge review">Needs Review</span><button type="button" class="delete-btn">Delete</button></div>
-                    <div class="row" data-status="approved"><span class="name">Rocklin vs. Folsom (JV)</span><span class="date">Sep 25, 2026</span><span class="badge approved">Approved</span><button type="button" class="delete-btn">Delete</button></div>
-                    <div class="row" data-status="failed"><span class="name">Tournament Game 3</span><span class="date">Sep 18, 2026</span><span class="badge failed">Failed</span><button type="button" class="delete-btn">Delete</button></div>
+                    <div class="row" data-status="processing"><span class="name">Sac High vs. Elk Grove (Varsity)</span><span class="date">Oct 2, 2026</span><span class="badge processing">Processing</span><button type="button" class="delete-btn" data-role-only="manager">Delete</button></div>
+                    <div class="row" data-status="review"><span class="name">Summer League: Hawks vs. Lions</span><span class="date">Sep 28, 2026</span><span class="badge review">Needs Review</span><button type="button" class="delete-btn" data-role-only="manager">Delete</button></div>
+                    <div class="row" data-status="approved"><span class="name">Rocklin vs. Folsom (JV)</span><span class="date">Sep 25, 2026</span><span class="badge approved">Approved</span><button type="button" class="delete-btn" data-role-only="manager">Delete</button></div>
+                    <div class="row" data-status="failed"><span class="name">Tournament Game 3</span><span class="date">Sep 18, 2026</span><span class="badge failed">Failed</span><button type="button" class="delete-btn" data-role-only="manager">Delete</button></div>
                     </div>
                     <div class="empty-state" id="emptyState" hidden>
                         <strong>No footage yet</strong>
@@ -91,6 +92,13 @@
                 <a class="tile" href="players.html"><strong>Players</strong><span>View player profiles</span></a>
                 <a class="tile" href="statistics.html"><strong>Statistics</strong><span>Points, rebounds, assists</span></a>
                 <a class="tile" href="../video-library/index.html"><strong>Video Results</strong><span>Highlights and clips</span></a>
+            </section>
+        <section class="panel team-panel" data-role-only="manager">
+                <h2>Team</h2>
+                <div class="row"><span class="name">Terence Ching<small>terence@simplybasketball.com</small></span><span class="badge approved">Manager</span></div>
+                <div class="row"><span class="name">Alex Rivera<small>alex@simplybasketball.com</small></span><span class="badge processing">Editor</span></div>
+                <div class="row"><span class="name">Sam Patel<small>sam@simplybasketball.com</small></span><span class="badge processing">Editor</span></div>
+                <button type="button" class="review-btn manage-users">Manage Users</button>
             </section>
         </main>
     </div>
