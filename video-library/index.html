@@ -80,6 +80,10 @@
           <option value="Approved">Approved</option>
           <option value="Pending Review">Pending Review</option>
         </select>
+        <!-- Folder filter (SV-44): options are filled in by script.js -->
+        <select id="filter-folder" aria-label="Filter by folder">
+          <option value="">All folders</option>
+        </select>
         <select id="sort-by" aria-label="Sort clips">
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
@@ -93,13 +97,17 @@
         </div>
       </div>
 
-      <!-- Section heading with bulk actions (SV-59, SV-62) -->
+      <!-- Section heading with bulk actions (SV-59, SV-62, SV-44) -->
       <div class="library-header">
         <div class="library-title">
-          <h2>Video Library</h2>
+          <!-- tabindex="-1" lets script.js move focus here when the control a user came from disappears -->
+          <h2 id="library-heading" tabindex="-1">Video Library<span class="folder-crumb" id="folder-crumb" hidden></span></h2>
           <span id="clip-count">0 clips</span>
+          <button type="button" id="delete-folder-button" class="link-button link-danger" hidden>Delete folder</button>
         </div>
         <div class="bulk-actions">
+          <button type="button" id="folder-bulk-button" class="btn btn-outline" disabled>&#128193; Add to folder</button>
+          <button type="button" id="remove-from-folder-button" class="btn btn-outline" disabled hidden>Remove from folder</button>
           <button type="button" id="export-button" class="btn btn-outline" disabled>&#8615; Export</button>
           <button type="button" id="bulk-delete-button" class="btn btn-outline btn-danger" disabled>&#128465; Delete</button>
         </div>
@@ -115,6 +123,7 @@
         <p id="empty-text">Upload a game video and it will show up here.</p>
         <a class="btn btn-primary" id="empty-upload" href="../upload-footage-review/uploadfootage.html">Upload Footage</a>
         <button type="button" class="btn btn-outline" id="empty-clear" hidden>Clear filters</button>
+        <button type="button" class="btn btn-outline" id="empty-show-all" hidden>Show all clips</button>
       </div>
 
       <!-- Pagination (SV-50) -->
@@ -131,6 +140,33 @@
         <button type="button" class="btn btn-outline" id="modal-cancel">Cancel</button>
         <button type="button" class="btn btn-delete" id="modal-confirm">Delete</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Card "⋯" menu (SV-44). One shared menu, filled and positioned by script.js. -->
+  <div class="clip-menu-popover" id="clip-menu" role="menu" aria-label="Clip options" hidden></div>
+
+  <!-- Add to folder dialog (SV-44) -->
+  <div class="modal-backdrop" id="folder-modal" hidden>
+    <div class="modal folder-modal" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+      <form id="folder-form" novalidate>
+        <h3 id="folder-modal-title">Add to folder</h3>
+        <fieldset class="folder-fieldset">
+          <legend class="visually-hidden">Choose a folder</legend>
+          <p class="folder-empty" id="folder-empty" hidden>You don't have any folders yet. Name one to get started.</p>
+          <div class="folder-options" id="folder-options"></div>
+          <div class="folder-new" id="folder-new">
+            <input type="radio" name="folder-choice" value="new" id="folder-new-radio" aria-labelledby="folder-new-label">
+            <label class="folder-new-label" id="folder-new-label" for="folder-new-name">New folder</label>
+            <input type="text" id="folder-new-name" class="folder-new-input" placeholder="e.g. Playoffs, Recruiting" autocomplete="off" aria-describedby="folder-error">
+          </div>
+          <p class="folder-error" id="folder-error" role="alert" hidden></p>
+        </fieldset>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="folder-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="folder-submit" disabled>Add</button>
+        </div>
+      </form>
     </div>
   </div>
 

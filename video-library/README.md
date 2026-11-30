@@ -51,3 +51,14 @@ The Video Library feature lets SimplyVision users save approved basketball clips
 * Jira stories and subtasks created
 * GitHub feature branch created
 * Implementation pending team technology decisions
+
+For script.js
+// ===================================================================
+// Video Library prototype (SV-40 / SV-46 / SV-56 / SV-61)
+// Data comes from the Upload Footage page (upload-footage-review/uploadfootage.js),
+// which saves each upload's details in localStorage under "simplyvisionVideos".
+// The library only READS that key; it never changes a teammate's data.
+// Deleted items are remembered in our own key so they stay deleted after refresh.
+// Folders (SV-44) are also stored in the library's own key. A folder holds a list
+// of clip ids, and a clip can be in several folders. See FOLDERS.md for details.
+// ===================================================================
