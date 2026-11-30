@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SimplyVision | AI Processing</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-processing.css">
 </head>
 <body>
     <aside class="sidebar">
@@ -36,23 +37,358 @@
     </aside>
 
     <div class="workspace">
-        <header class="top-header">
-            <div class="heading">
-                <h1>AI Processing</h1>
-                <p>Videos currently being analyzed. Sample data for the Sprint 2 prototype.</p>
-            </div>
-            <button class="queue-btn" type="button">+ Upload Footage</button>
-        </header>
+        <header class="top-header ai-header">
+        <div class="heading">
+        <h1>AI Processing</h1>
+        <p>Videos are being analyzed using AI to detect players, key moments, and generate highlights.</p>
+    </div>
 
-        <main class="content">
-            <section class="panel">
-                <h2>AI Processing</h2>
-                <div class="row"><span class="name">Sac High vs. Elk Grove (Varsity)</span><span class="date">Started 6:10 PM</span><span class="badge processing">Processing</span></div>
-                <div class="row"><span class="name">Davis vs. Woodland</span><span class="date">Started 6:22 PM</span><span class="badge processing">Processing</span></div>
-                <div class="row"><span class="name">Folsom Summer League</span><span class="date">Queued</span><span class="badge review">Queued</span></div>
-            </section>
+    <a href="../upload-footage-review/uploadfootage.html"
+       class="ai-upload-btn">
+        + Upload Footage
+        </a>
+    </header>
+
+        <main class="content ai-content">
+
+    <!-- Search and Filter Controls -->
+    <section class="ai-toolbar">
+
+        <div class="ai-search">
+            <span class="search-icon">⌕</span>
+            <input
+                type="search"
+                id="ai-search"
+                placeholder="Search clips, games, or players"
+                aria-label="Search clips, games, or players"
+            >
+        </div>
+
+        <select id="game-filter" aria-label="Filter by game">
+            <option value="all">All games</option>
+            <option value="sac-elk">Sac High vs. Elk Grove</option>
+            <option value="davis-woodland">Davis vs. Woodland</option>
+            <option value="folsom">Folsom Summer League</option>
+        </select>
+
+        <select id="player-filter" aria-label="Filter by player">
+            <option value="all">All players</option>
+            <option value="5">Player #5</option>
+            <option value="9">Player #9</option>
+            <option value="13">Player #13</option>
+            <option value="27">Player #27</option>
+        </select>
+
+        <select id="status-filter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="queued">Queued</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+        </select>
+
+        <select id="sort-filter" aria-label="Sort results">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+        </select>
+
+        <div class="ai-view-toggle">
+                <button type="button" id="grid-view"
+                    class="active" aria-label="Grid view"
+                    aria-pressed="true">▦</button>
+
+                <button type="button" id="list-view"
+                    aria-label="List view"
+                    aria-pressed="false">☰</button>
+        </div>
+
+    </section>
+
+            <!-- Simulated AI Processing Controls -->
+<section class="ai-processing-panel">
+
+    <div class="ai-processing-header">
+        <div>
+            <h3>Footage Processing</h3>
+            <p>Simulate AI analysis of basketball footage.</p>
+        </div>
+
+        <button type="button" id="start-processing"
+                class="ai-process-btn">
+            Start AI Processing
+        </button>
+    </div>
+
+    <!-- SV-227: Uploaded Footage Selection -->
+<div class="ai-footage-selection">
+
+    <label for="footage-select">Select Footage</label>
+
+    <select id="footage-select">
+        <option value="demo">Sample Basketball Footage</option>
+    </select>
+
+    <p id="footage-file-info" class="ai-muted">
+        Currently displaying sample footage.
+    </p>
+
+</div>
+
+    <div class="ai-progress-info">
+        <span id="processing-status" role="status">
+            Ready to process
+        </span>
+        <span id="processing-percent">0%</span>
+    </div>
+
+    <progress id="processing-progress"
+              class="ai-progress-track"
+              value="0"
+              max="100"
+              aria-label="AI processing progress">
+    </progress>
+
+</section>
+
+            <!-- AI Analysis Results -->
+<section class="ai-results">
+
+    <div class="ai-section-heading">
+        <h2>AI Analysis Results</h2>
+        <span class="ai-status completed">
+            Analysis Complete
+        </span>
+    </div>
+
+    <div class="ai-analysis-grid">
+
+        <!-- Video Preview -->
+        <div class="ai-video-card">
+
+            <div class="ai-video-preview">
+                <video id="analysis-video"
+       controls
+       preload="metadata"
+       poster="../frontend/assets/ai-processing/basketball-preview.png">
+    Your browser does not support video playback.
+</video>
+
+                <div class="ai-detection-label">
+                    AI Player Detection (Demo)
+                </div>
+
+                <!-- Simulated AI Player Detection -->
+<div class="ai-detection-overlay"
+     id="mock-detection-overlay"
+     aria-hidden="true">
+
+    <div class="ai-detection-box player-9">
+        <span>#9</span>
+    </div>
+
+    <div class="ai-detection-box player-5">
+        <span>#5</span>
+    </div>
+
+    <div class="ai-detection-box player-13">
+        <span>#13</span>
+    </div>
+
+    <div class="ai-detection-box player-27">
+        <span>#27</span>
+    </div>
+
+</div>
+
+            </div>
+
+            <div class="ai-video-info">
+                <!-- Local Video Preview -->
+<div class="ai-local-preview">
+    <label for="local-video-input">
+        Choose Local Video for Preview
+    </label>
+
+    <input type="file"
+           id="local-video-input"
+           accept="video/mp4,video/webm,video/quicktime">
+
+    <p class="ai-muted">
+        Preview only. Video files are not uploaded or stored.
+    </p>
+</div>
+
+                <h3 id="footage-title">
+                    Sac High vs. Elk Grove (Varsity)
+                </h3>
+
+                <p>Basketball · Varsity Game</p>
+
+                <div class="ai-video-details">
+                    <span>Duration: 48:32</span>
+                    <span>Resolution: 1080p</span>
+                    <span>Processing: Complete</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Detected Players -->
+        <aside class="ai-players-card">
+
+            <h3>Detected Players</h3>
+            <p class="ai-muted">4 players identified</p>
+
+            <div class="ai-player-row">
+                <span class="ai-player-number">#5</span>
+                <div class="ai-player-info">
+                    <strong>Player #5</strong>
+                    <small>Team A</small>
+                </div>
+                <span class="ai-confidence">98%</span>
+            </div>
+
+            <div class="ai-player-row">
+                <span class="ai-player-number">#9</span>
+                <div class="ai-player-info">
+                    <strong>Player #9</strong>
+                    <small>Team A</small>
+                </div>
+                <span class="ai-confidence">96%</span>
+            </div>
+
+            <div class="ai-player-row">
+                <span class="ai-player-number">#13</span>
+                <div class="ai-player-info">
+                    <strong>Player #13</strong>
+                    <small>Team B</small>
+                </div>
+                <span class="ai-confidence">94%</span>
+            </div>
+
+            <div class="ai-player-row">
+                <span class="ai-player-number">#27</span>
+                <div class="ai-player-info">
+                    <strong>Player #27</strong>
+                    <small>Team B</small>
+                </div>
+                <span class="ai-confidence">92%</span>
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+        <!-- Suggested Results -->
+<section class="ai-suggested">
+
+    <div class="ai-section-heading">
+        <h2>Suggested Results (4)</h2>
+    </div>
+
+    <div class="ai-clips-grid" id="suggested-clips">
+
+        <!-- Clip 1 -->
+        <article class="ai-clip-card"
+                 data-player="13"
+                 data-game="sac-elk"
+                 data-status="completed">
+
+            <div class="ai-clip-thumbnail">
+                <input type="checkbox" class="clip-checkbox"
+                       aria-label="Select assists clip" checked>
+                <span class="ai-play-icon">▶</span>
+            </div>
+
+            <div class="ai-clip-info">
+                <h3>#13 Assists (AST)</h3>
+                <p>0:00 – 0:25</p>
+            </div>
+
+        </article>
+
+        <!-- Clip 2 -->
+        <article class="ai-clip-card"
+                 data-player="5"
+                 data-game="sac-elk"
+                 data-status="completed">
+
+            <div class="ai-clip-thumbnail">
+                <input type="checkbox" class="clip-checkbox"
+                       aria-label="Select steals clip" checked>
+                <span class="ai-play-icon">▶</span>
+            </div>
+
+            <div class="ai-clip-info">
+                <h3>#5 Steals (STL)</h3>
+                <p>0:25 – 0:50</p>
+            </div>
+
+        </article>
+
+        <!-- Clip 3 -->
+        <article class="ai-clip-card"
+                 data-player="9"
+                 data-game="sac-elk"
+                 data-status="completed">
+
+            <div class="ai-clip-thumbnail">
+                <input type="checkbox" class="clip-checkbox"
+                       aria-label="Select three-pointer clip">
+                <span class="ai-play-icon">▶</span>
+            </div>
+
+            <div class="ai-clip-info">
+                <h3>#9 Three-Pointer (PTS)</h3>
+                <p>0:50 – 1:25</p>
+            </div>
+
+        </article>
+
+        <!-- Clip 4 -->
+        <article class="ai-clip-card"
+                 data-player="9"
+                 data-game="sac-elk"
+                 data-status="completed">
+
+            <div class="ai-clip-thumbnail">
+                <input type="checkbox" class="clip-checkbox"
+                       aria-label="Select block clip">
+                <span class="ai-play-icon">▶</span>
+            </div>
+
+            <div class="ai-clip-info">
+                <h3>#9 Block (BLK)</h3>
+                <p>1:25 – 2:00</p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- Bottom Action Buttons -->
+<div class="ai-footer-actions">
+
+    <a href="../video-library/index.html"
+       class="ai-back-btn">
+        ← Back to Video Library
+    </a>
+
+    <button type="button" id="save-selected-clips"
+            class="ai-save-btn">
+        Save Selected Clips (2)
+    </button>
+
+</div>
+
         </main>
     </div>
+<!-- SV-226: AI Processing functionality -->
+<script src="ai-processing.js" defer></script>
+
 <!-- SV-36: Logout functionality -->
 <script src="../frontend/logout.js" defer></script>
 </body>
