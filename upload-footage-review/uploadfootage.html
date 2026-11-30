@@ -72,40 +72,75 @@
             </header>
 
             <!-- selecting the video file-->
-             <section class="upload_section" id="uploadSection">
+            <section class="upload_section" id="uploadSection">
                 <h2>Select Video File</h2>
                 <div class="file_drop_zone" id="fileDropZone">
-                    <div class="upload_icon" aria-hidden="true">
-                        &#9729; <!--unicode cloud symbol for now-->
-                    </div>
-                    <p>Drag and drop a video file here</p>
-                    <span class="upload_separator">or</span>
-                    <label for ="videoFile" class="choose_file_button">
-                        Choose File
-                    </label> <!--"form="uploadForm" this line technically not needed rn bc of js, keeping for explicitness-->
-                    <input type="file" id="videoFile" name="videoFile"
+                    <!--Sprint 4 change: Wrapping these elements in dropPrompt so that js can hide it when valid file is selected-->
+                    <div id="dropPrompt" class="drop_prompt">
+                        <div class="upload_icon" aria-hidden="true"> 
+                            &#9729; <!--unicode cloud symbol for now-->
+                        </div>
+                        <p>
+                            Drag and drop a video file here
+                        </p>
+                        <span class="upload_separator">
+                            or
+                        </span>
+                        <!--changing label to button-->
+                        <!--calls fileInput.click() to open file picker now-->
+                        <button type="button" id="chooseFileButton" class="choose_file_button">
+                            Choose File
+                        </button>
+                        <small class="file_requirements">
+                            Supported formats: MP4, MOV &bull; <!--&bull puts the bullet point in-->
+                            Maximum file size: 4 GB &bull;
+                            Recommended resolution: 720p or higher
+                        </small>
+                    </div> <!--end of div id="dropPrompt" class="drop_prompt">-->
+                    <input 
+                        type="file" id="videoFile" name="videoFile"
                         accept=".mp4,.mov,video/mp4,video/quicktime"
-                        form="uploadForm" 
-                        hidden
+                        form="uploadForm" hidden
                     >
-                    <small class="file_requirements">
-                        Supported formats: MP4, MOV &bull; <!--&bull puts the bullet point in-->
-                        Maximum file size: 4 GB &bull;
-                        Recommended resolution: 720p or higher
-                    </small>
-                </div>
-                <!--this section for displaying info about the video file the user selects-->
-                <div class="selected_file_info" id="selectedFileInfo" hidden>
-                    <span id="selectedFileName"></span>
-                    <!--button to remove the file selected-->
-                    <button type="button" id="removeFileButton">Remove</button>
-                </div>
+                    <!--this section for displaying info about the video file the user selects-->
+                    <!--Sprint 4 change: moved inside drop zone for preview criteria-->
+                    <div class="selected_file_info" id="selectedFileInfo" hidden>
+                        <div class="footage_thumbnail">
+                            <span aria-hidden="true">
+                                &#9654; <!--play icon unicode-->
+                            </span>
+                            <!--js shows a thumbnail when available-->
+                            <img id="selectedThumbnail" alt="" hidden>
+                        </div> <!--end of div class="footage_thumbnail">-->
+                        <div class="selected_file_details">
+                            <p id="selectedFileName"></p> <!--this is <p> instead of <span> now-->
+                            <div id="uploadProgressPanel" hidden>
+                                <progress 
+                                    id="uploadProgress" max="100" value="0"
+                                    aria-label="Simulated upload progress">
+                                </progress>
+                                <span id="uploadPercentage">
+                                    0%
+                                </span>
+                            </div> <!--end div id="uploadProgressPanel"-->
+                            <p id="uploadStatus" role="status"></p>
+                        </div> <!--end div class="selected_file_details"-->
+                        <!--button to remove the file selected-->
+                        <button type="button" id="removeFileButton">
+                            Remove
+                        </button>
+                        <!--Sprint 4 addition: cancel button to stop upload once it starts-->
+                        <button type="button" id="cancelUploadButton" class="clear_button" hidden>
+                            Cancel
+                        </button>
+                    </div> <!--div class="selected_file_info"-->
+                </div> <!--end of div class="file_drop_zone" id="fileDropZone">-->
+                <!--file error alert-->
                 <p id="fileError" class="file_error" role="alert" hidden></p>
-             </section>
-             <!--end of selecting video file section-->
+            </section> <!--end <section class="upload_section" id="uploadSection">--
 
-             <!--Game Information Section-->
-             <section class="game_information_section" id="gameInformationSection">
+            <!--Game Information Section-->
+            <section class="game_information_section" id="gameInformationSection">
                 <h2>Game Information</h2>
                 <p class="section_description">
                     Provide basic details about the game to help with processing and organization.
@@ -236,7 +271,7 @@
                                 </option>
                             </select>
                         </div>
-                    </div>
+                    </div> <!--end of second row of form-->
                     <!--additional notes row-->
                     <div class="form_group notes_group">
                         <label for="additionalNotes">
@@ -262,29 +297,55 @@
                             Clear
                         </button>
                         <button type="submit"
-                        class="upload_video_button">
+                        class="upload_video_button" disabled> <!--Sprint 4 change: disabled until valid file accepted-->
                             &#8679; Upload Video <!--unicode for arrow box thing-->
                         </button>
                     </div>
-                </form>
-             </section>
+                </form> <!--end <form id="uploadForm">-->
+            </section> <!--end <section class="game_information_section" id="gameInformationSection">-->
 
              <!--FOR TESTING WITHOUT ACTUALLY UPLOADING A VIDEO-->
-             <!--METADATA SECTION, ONLY DISPLAYED AFTER VIDEO METADA IS LOCALLY SAVED-->
-             <section id="uploadSuccess" class="upload_success" aria-live="polite" hidden>
-                <div class="success_icon" aria-hidden="true">&#10003;</div>
-                <h2> Demo Upload Completed</h2>
-                <p id="successDetails">Video details are saved in this browser.</p>
-                <p class="demo_notice">Demo mode: no video file uploaded or stored.</p>
+             <!--METADATA SECTION, ONLY DISPLAYED AFTER VIDEO METADATA IS LOCALLY SAVED-->
+            <section id="uploadSuccess" class="upload_success" aria-live="polite" hidden>
+                <div class="success_icon" aria-hidden="true">
+                    &#10003; <!--checkmark icon unicode-->
+                </div>
+                <h2>
+                    Demo Upload Completed
+                </h2>
+                <p id="successDetails">
+                    Video details are saved in this browser.
+                </p>
+                <p class="demo_notice">
+                    Demo mode: no video file uploaded or stored.
+                </p>
                 <p>What do you want to do next?</p>
                 <div class="success_actions">
-                    <button type="button" id="uploadAnotherButton">+ Upload Another Video</button>
+                    <button type="button" id="uploadAnotherButton">
+                        + Upload Another Video
+                    </button>
                     <a href="../video-library/index.html" class="video_library_button">
-                        Got to Video Library
+                        Go to Video Library
                     </a>
                 </div>
-             </section>
+            </section> <!--end  <section id="uploadSuccess" class="upload_success" aria-live="polite" hidden>-->
            
+            <!--Sprint 4 change: RECENTLY UPLOADED SECTION-->
+            <section class="recent_uploads_section" aria-labelledby="recentUploadsHeading">
+                <div class="recent_uploads_header">
+                    <h2 id="recentUploadsHeading">
+                        Recently Uploaded
+                    </h2>
+                    <a href="../video-library/index.html" class="video_library_button">
+                        View Video Library
+                    </a>
+                </div>
+                <p id="recentUploadsMessage" role="status">
+                    No footage uploaded yet.
+                </p>
+                <!--js fills this list with the recent upload entries when available-->
+                <ul id="recentUploadsList" class="recent_uploads_list" hidden></ul>
+            </section> <!--end  <section class="recent_uploads_section" aria-labelledby="recentUploadsHeading">-->
         </main>
     </body>
 </html>

@@ -203,7 +203,7 @@ body {
 
 }
 
-.upload_section, .game_information_section, .processing_queue_section {
+.upload_section, .game_information_section, .recent_uploads_section {
     background: var(--white);
     border: 1px solid #eceef1;
     border-radius: 9px;
@@ -213,7 +213,7 @@ body {
 
 .upload_section h2,
 .game_information_section h2,
-.processing_queue_section h2 {
+.recent_uploads_section h2 {
     font-size: 17px;
     font-weight: bold;
     margin-bottom: 8px;
@@ -287,30 +287,142 @@ body {
     line-height: 1.5;
 }
 
+/* footage selected and upload progress in drop zone*/
+.drop_prompt {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+}
+
+.choose_file_button { 
+    border: 0;
+}
+
 /*to display selected file name*/
 .selected_file_info {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: 12px;
-    padding: 12px;
-    border: 1px solid #dce0e5;
+    width: 100%;
+    text-align: left;
+}
+
+.selected_file_details {
+    flex: 1 1 150px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.footage_thumbnail {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 96px;
+    aspect-ratio: 16 / 9;
     border-radius: 6px;
+    overflow: hidden;
+    background: #e9ebef;
+    color: #555;
+}
+.footage_thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--charcoal);
+}
+
+#uploadProgressPanel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
     font-size: 12px;
 }
-#selectedFileName { /* # is id selector */
-    overflow-wrap: anywhere; /*so that long name will fit */
-    min-width: 0;
-}
+#uploadProgress { flex: 1; min-width: 0; accent-color: var(--orange); }
 
 #removeFileButton {
     background: transparent;
     border: none;
-    color: var(--orange);
+    color: #a9380e;
     font-weight: bold;
     cursor: pointer;
 }
+
+.upload_video_button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+/* RECENTLY UPLOADED SECTION */
+.recent_uploads_section { margin-top: 14px; }
+.recent_uploads_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.recent_uploads_header h2 { 
+    margin: 0; 
+}
+
+#recentUploadsMessage { 
+    font-size: 13px; color: var(--text-gray); 
+}
+
+.recent_uploads_list { 
+    list-style: none; 
+}
+.recent_upload_link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #eceef1;
+    color: inherit;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+summary.recent_upload_link {
+    cursor: pointer;
+    list-style: none;
+}
+summary.recent_upload_link::-webkit-details-marker {
+    display: none;
+}
+details[open] > .recent_upload_link > :last-child {
+    transform: rotate(90deg);
+}
+.recent_upload_details {
+    padding: 0 12px 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.recent_upload_link:hover, .recent_upload_link:focus-visible { 
+    background: #fff3ed; 
+}
+
+.recent_upload_name, .recent_upload_matchup { 
+    display: block; overflow-wrap: anywhere; 
+}
+
+.recent_upload_matchup, .recent_upload_time { 
+    color: var(--text-gray); 
+}
+
+@media (max-width: 650px) {
+    .recent_upload_link { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .recent_upload_time { grid-column: 2; grid-row: 2; }
+}
+/* END OF RECENTLY UPLOADED SECTION */
 
 /* styles file error message */
 .file_error {
